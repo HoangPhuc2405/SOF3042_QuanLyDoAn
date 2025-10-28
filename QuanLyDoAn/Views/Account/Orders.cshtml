@@ -1,0 +1,73 @@
+@model IEnumerable<QuanLyDoAn.Models.Order>
+@using System.Globalization
+
+@{
+    ViewData["Title"] = "Các đơn hàng của tôi";
+}
+
+<div class="container mt-3">
+    <h2>Các đơn hàng của tôi</h2>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+
+    @foreach (var order in Model)
+    {
+        <div class="card mb-3">
+            <div class="card-header">
+                <div class="d-flex justify-content-between align-items-center">
+                    <span>Đơn số @order.Id</span>
+                    <span class="badge bg-primary"><span>Ngày đặt: @order.CreatedAt.ToString("dd/MM/yyyy HH:mm")</span> @order.Status</span>
+                </div>
+            </div>
+            <div class="card-body">
+                @if (order.OrderItems.Any())
+                {
+                    <h5>Các sản phẩm:</h5>
+                    <ul class="list-group mb-3">
+                        @foreach (var item in order.OrderItems)
+                        {
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span>@item.Item.Name x @item.Quantity</span>
+                                <span>@((item.PriceAtTime * item.Quantity).ToString("0,0.0đ", CultureInfo.InvariantCulture))</span>
+                            </li>
+                        }
+                    </ul>
+                }
+
+                @if (order.OrderPackages.Any())
+                {
+                    <h5>Các gói:</h5>
+                    <ul class="list-group">
+                        @foreach (var package in order.OrderPackages)
+                        {
+                            <li class="list-group-item">
+                                <div class="d-flex justify-content-between">
+                                    <span>@package.Package.Name x @package.Quantity</span>
+                                    <span>@((package.PriceAtTime * package.Quantity).ToString("0,0.0đ", CultureInfo.InvariantCulture))</span>
+                                </div>
+                                <ul class="list-unstyled ms-3 mt-2">
+                                    @foreach (var packageItem in package.Package.PackageItems)
+                                    {
+                                        <li>- @packageItem.Item.Name (@packageItem.Quantity mỗi gói hàng)</li>
+                                    }
+                                </ul>
+                            </li>
+                        }
+                    </ul>
+                }
+            </div>
+        </div>
+    }
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            Bạn chưa đặt đơn hàng nào.
+        </div>
+    }
+</div>

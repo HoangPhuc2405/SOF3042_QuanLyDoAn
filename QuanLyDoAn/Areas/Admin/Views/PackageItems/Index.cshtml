@@ -1,0 +1,77 @@
+﻿@model IEnumerable<QuanLyDoAn.Models.PackageItem>
+
+@{
+    ViewData["Title"] = "Kết nối sản phẩm với gói";
+}
+
+<h1>Kết nối sản phẩm với gói</h1>
+
+<p>
+    <a asp-action="Create">Tạo kết nối</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Package)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Item)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Quantity)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IndividualDiscount)
+            </th>
+@*             <th>
+                @Html.DisplayNameFor(model => model.Id)
+            </th> *@
+            <th>
+                @Html.DisplayNameFor(model => model.CreatedAt)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ModifiedAt)
+            </th>
+@*             <th>
+                @Html.DisplayNameFor(model => model.IsActive)
+            </th> *@
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Package.Id)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Item.Id)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Quantity)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IndividualDiscount)
+            </td>
+@*             <td>
+                @Html.DisplayFor(modelItem => item.Id)
+            </td> *@
+            <td>
+                @Html.DisplayFor(modelItem => item.CreatedAt)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ModifiedAt)
+            </td>
+@*             <td>
+                @Html.DisplayFor(modelItem => item.IsActive)
+            </td> *@
+            <td>
+                <a asp-action="Edit" asp-route-packageId="@item.PackageId" asp-route-itemId="@item.ItemId">Chỉnh</a> |
+                <a asp-action="Details" asp-route-packageId="@item.PackageId" asp-route-itemId="@item.ItemId">Chi tiết</a> |
+                <a asp-action="Delete" asp-route-packageId="@item.PackageId" asp-route-itemId="@item.ItemId">Xóa</a>
+            </td>
+        </tr>
+        }
+    </tbody>
+</table>
